@@ -49,5 +49,5 @@ CREATE VIEW v_been_points AS SELECT * FROM points WHERE status = 'primary' AND (
 CREATE VIEW v_been_tracks AS SELECT * FROM tracks WHERE kind = 'recorded';
 CREATE VIEW v_been_visits AS SELECT * FROM visits WHERE kind IN ('detected','manual');
 CREATE VIEW v_conflicts AS SELECT * FROM points WHERE status = 'conflict';
-CREATE VIEW v_positions AS SELECT 'point' AS kind, t AS ts, lat, lon, track_id AS ref_id FROM v_been_points UNION ALL SELECT 'photo', taken_ts, lat, lon, id FROM photos WHERE lat IS NOT NULL;
+CREATE VIEW v_positions AS SELECT 'point' AS kind, t AS ts, lat, lon, track_id AS ref_id FROM v_been_points UNION ALL SELECT 'photo', taken_ts, lat, lon, id FROM photos WHERE lat IS NOT NULL AND visibility <> 'excluded';
 CREATE VIEW v_trip_stats AS SELECT t.slug, t.name, COUNT(k.id) AS tracks, SUM(k.distance_m) / 1852.0 AS nautical_miles, MIN(k.t_start) AS first_ts, MAX(k.t_end) AS last_ts FROM trips t LEFT JOIN tracks k ON k.trip_id = t.id AND k.kind = 'recorded' GROUP BY t.id;
